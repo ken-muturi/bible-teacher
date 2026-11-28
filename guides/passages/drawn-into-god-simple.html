@@ -337,6 +337,138 @@ body.sermon .mem-text .mv-ref { display: block; font-size: 0.8rem; color: #999; 
 body.sermon .footer { border-top: 1.5px solid #e0ddd8; margin-top: 26px; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.72rem; color: #bbb; }
 @media print { body.sermon .point, body.sermon .app-box, body.sermon .concl, body.sermon .big-idea, body.sermon .frame, body.sermon .further { break-inside: avoid; } }
 @media (max-width: 700px) { body.sermon .head-title { font-size: 1.6rem; } body.sermon .meta { grid-template-columns: 1fr; } body.sermon .point-rom { width: 48px; font-size: 1.2rem; } body.sermon .fsplit { grid-template-columns: 1fr; } body.sermon .footer { flex-direction: column; gap: 4px; } }
+
+/* ==================================================================
+   TEACHER-TRAINING CURRICULUM — every rule scoped under
+   <body class="training">. Shared teal accent (set in each file's
+   :root) marks the whole curriculum. Used by the hub overview and by
+   each session guide. Fixed semantic colours: example=purple,
+   take-home=green, facilitator=dark.
+   ================================================================== */
+body.training { padding: 28px 24px; }
+body.training .home-nav { padding: 0 0 14px; max-width: var(--main-max, 900px); margin: 0 auto; }
+body.training .home-nav-link { font-size: 0.9rem; }
+body.training .main { max-width: var(--main-max, 900px); margin: 0 auto; padding: 0; }
+
+/* HEADER */
+body.training .tr-kicker { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+body.training .tr-title { font-family: var(--font); font-size: 2.1rem; color: var(--ink); letter-spacing: 0.02em; line-height: 1.15; }
+body.training .tr-sub { font-size: 1.02rem; color: var(--ink-mute); margin-top: 6px; font-style: italic; }
+body.training .tr-badge { display: inline-block; color: #fff; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 3px 9px; border-radius: 2px; margin-top: 10px; }
+body.training .tr-badge.core { background: var(--accent); }
+body.training .tr-badge.ext { background: #6c4bbf; }
+body.training .tr-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; }
+body.training .tr-nav a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); }
+body.training .tr-nav a:hover { color: var(--accent-ink); }
+body.training .tr-nav .here { color: var(--muted); border-bottom: 1px solid #ccc; }
+
+/* META STRIP */
+body.training .tr-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 20px 0 8px; }
+body.training .tr-cell { border: 2px solid var(--ink); border-radius: 3px; background: var(--card); padding: 10px 13px; }
+body.training .tr-mlabel { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.14em; color: #999; font-weight: 700; margin-bottom: 4px; }
+body.training .tr-mval { font-size: 0.86rem; color: var(--ink); line-height: 1.35; }
+body.training .tr-mval strong { color: var(--accent); }
+
+/* BIG AIM */
+body.training .tr-aim { border: 3px solid var(--accent); border-radius: 3px; background: var(--accent-soft); padding: 16px 20px; margin: 16px 0 4px; text-align: center; }
+body.training .tr-aim-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); font-weight: 700; margin-bottom: 7px; }
+body.training .tr-aim-text { font-family: var(--font); font-size: 1.14rem; color: var(--ink); line-height: 1.45; font-style: italic; }
+
+body.training .section-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; color: var(--muted); margin: 30px 0 12px; }
+
+/* TEACHING BLOCK */
+body.training .teach { background: var(--card); border: 2px solid var(--ink); border-radius: 4px; padding: 15px 20px; margin-bottom: 15px; }
+body.training .teach-h { font-family: var(--font); font-weight: 700; font-size: 1.1rem; color: var(--ink); margin-bottom: 7px; }
+body.training .teach-body { font-size: 0.93rem; color: #333; line-height: 1.6; }
+body.training .teach-body p { margin-bottom: 9px; } body.training .teach-body p:last-child { margin-bottom: 0; }
+body.training .teach-body strong { color: var(--accent-ink); }
+body.training .scrip { color: var(--accent); font-weight: 700; }
+
+/* VERSE CALLOUT */
+body.training .tr-verse { border-left: 5px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; margin: 4px 0 16px; border-radius: 0 3px 3px 0; }
+body.training .tr-verse-text { font-family: var(--font); font-size: 0.98rem; color: var(--ink); line-height: 1.55; font-style: italic; }
+body.training .tr-verse-ref { font-size: 0.74rem; color: var(--accent); margin-top: 7px; font-weight: 700; }
+
+/* WORKED EXAMPLE / ILLUSTRATION (purple) */
+body.training .tr-example { border-left: 4px solid #6c4bbf; background: #f4f0fb; border-radius: 0 3px 3px 0; padding: 13px 17px; margin: 4px 0 16px; }
+body.training .tr-example-label { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.14em; color: #6c4bbf; font-weight: 700; margin-bottom: 5px; }
+body.training .tr-example-text { font-size: 0.88rem; color: #444; line-height: 1.55; }
+body.training .tr-example-text strong { color: #4f349c; }
+
+/* WORK IT OUT — exercise */
+body.training .tr-work { border: 2.5px solid var(--accent); border-radius: 4px; background: var(--accent-soft); padding: 16px 20px; margin: 4px 0 16px; }
+body.training .tr-work-title { font-family: var(--font); font-weight: 700; font-size: 1.05rem; color: var(--accent-ink); margin-bottom: 4px; }
+body.training .tr-work-sub { font-size: 0.82rem; color: #557; font-style: italic; margin-bottom: 12px; }
+body.training .tr-step { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.9rem; color: #333; line-height: 1.5; }
+body.training .tr-step .sn { flex-shrink: 0; font-weight: 700; color: var(--accent); font-family: var(--font); min-width: 20px; }
+body.training .tr-step strong { color: var(--ink); }
+
+/* SCALE IT — devotion vs full */
+body.training .tr-scale { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 16px; }
+body.training .tr-scol { border-radius: 3px; padding: 13px 15px; border: 1.5px solid; }
+body.training .tr-scol.devo { border-color: var(--accent); background: var(--accent-soft); }
+body.training .tr-scol.full { border-color: #6c4bbf; background: #f4f0fb; }
+body.training .tr-scol-h { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 6px; }
+body.training .tr-scol.devo .tr-scol-h { color: var(--accent-ink); } body.training .tr-scol.full .tr-scol-h { color: #4f349c; }
+body.training .tr-scol-t { font-size: 0.82rem; color: #444; line-height: 1.45; }
+
+/* DISCUSS */
+body.training .tr-disc { border: 2px solid var(--ink); border-radius: 4px; background: #fdfcfa; padding: 14px 20px 16px; margin: 4px 0 16px; }
+body.training .tr-q { display: flex; gap: 10px; margin-bottom: 11px; font-size: 0.92rem; color: #1a1a1a; line-height: 1.5; }
+body.training .tr-q:last-child { margin-bottom: 0; }
+body.training .tr-qnum { font-weight: 700; color: var(--accent); flex-shrink: 0; min-width: 20px; font-family: var(--font); }
+
+/* FACILITATOR NOTES (dark) */
+body.training .tr-facil { background: var(--dark); border: 2px solid var(--ink); border-radius: 4px; padding: 16px 20px; margin: 4px 0 16px; }
+body.training .tr-facil-title { font-family: var(--font); font-weight: 700; font-size: 1rem; color: var(--bg); margin-bottom: 4px; }
+body.training .tr-facil-sub { font-size: 0.74rem; color: var(--accent-lt); margin-bottom: 12px; }
+body.training .tr-facil-item { display: flex; gap: 10px; margin-bottom: 9px; font-size: 0.83rem; color: #cfc8bc; line-height: 1.5; }
+body.training .tr-facil-item:last-child { margin-bottom: 0; }
+body.training .tr-time { flex-shrink: 0; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--accent); color: #fff; font-weight: 700; padding: 1px 7px; border-radius: 2px; height: fit-content; margin-top: 2px; min-width: 54px; text-align: center; }
+
+/* TAKE IT HOME (green) */
+body.training .tr-home { border: 2.5px solid var(--green); border-radius: 3px; background: #edf8f1; padding: 16px 20px; margin: 4px 0 16px; }
+body.training .tr-home-title { font-family: var(--font); font-weight: 700; font-size: 1.06rem; color: var(--green); margin-bottom: 10px; }
+body.training .tr-home-item { display: flex; gap: 10px; margin-bottom: 9px; font-size: 0.89rem; color: #333; line-height: 1.5; }
+body.training .tr-home-item:last-child { margin-bottom: 0; }
+body.training .tr-home-item .hi { flex-shrink: 0; color: var(--green); font-weight: 700; }
+
+/* MEMORY */
+body.training .tr-memory { border: 2px solid var(--accent); border-radius: 3px; background: var(--accent-soft); padding: 14px 18px; margin: 4px 0 8px; text-align: center; }
+body.training .tr-mem-label { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+body.training .tr-mem-text { font-family: var(--font); font-size: 1.05rem; color: var(--ink); line-height: 1.5; }
+body.training .tr-mem-text .mv-ref { display: block; font-size: 0.8rem; color: #999; margin-top: 5px; font-weight: 700; }
+
+body.training .tr-footer { border-top: 1.5px solid #e0ddd8; margin-top: 26px; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.72rem; color: #bbb; }
+
+/* OVERVIEW HUB — curriculum map */
+body.training .hub-intro { font-size: 0.96rem; color: #333; line-height: 1.6; margin: 4px 0 8px; }
+body.training .hub-intro p { margin-bottom: 10px; }
+body.training .hub-intro strong { color: var(--accent-ink); }
+body.training .tr-map { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 8px; }
+body.training .map-card { border: 2px solid var(--ink); border-radius: 4px; background: var(--card); padding: 14px 16px; text-decoration: none; display: block; color: inherit; position: relative; }
+body.training a.map-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+body.training .map-top { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; }
+body.training .map-num { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--font); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+body.training .map-card.ext .map-num { background: #6c4bbf; }
+body.training .map-title { font-family: var(--font); font-weight: 700; font-size: 1rem; color: var(--ink); line-height: 1.2; }
+body.training .map-text { font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-top: 2px; }
+body.training .map-card.ext .map-text { color: #6c4bbf; }
+body.training .map-aim { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.45; }
+body.training .map-soon { position: absolute; top: 12px; right: 14px; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.1em; color: #b08; background: #fbeef4; border: 1px solid #e7b9d0; padding: 1px 6px; border-radius: 2px; color: #a65; }
+body.training .hub-box { border: 2px solid var(--ink); border-radius: 4px; background: #fdfcfa; padding: 16px 20px; margin: 4px 0 16px; }
+body.training .hub-box-h { font-family: var(--font); font-weight: 700; font-size: 1.08rem; color: var(--accent-ink); margin-bottom: 10px; }
+body.training .hub-box ul { margin: 0 0 0 18px; } body.training .hub-box li { font-size: 0.89rem; color: #333; line-height: 1.5; margin-bottom: 7px; }
+body.training .hub-box li strong { color: var(--ink); }
+
+@media print { body.training .home-nav, body.training .tr-nav { display: none; } body.training .teach, body.training .tr-work, body.training .tr-facil, body.training .tr-home, body.training .map-card { break-inside: avoid; } }
+@media (max-width: 760px) {
+  body.training { padding: 20px 16px 50px; }
+  body.training .tr-title { font-size: 1.6rem; }
+  body.training .tr-meta { grid-template-columns: 1fr; }
+  body.training .tr-scale, body.training .tr-map { grid-template-columns: 1fr; }
+  body.training .tr-footer { flex-direction: column; gap: 4px; }
+}
 /* @base:end */
 
   :root { --accent:#6c4bbf; --accent-soft:#f2eefb; --accent-ink:#4f349c; --accent-lt:#b795ea; --accent-mid:#8a6fd0; --accent-hair:#c9b8ee; }

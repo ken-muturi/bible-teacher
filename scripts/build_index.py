@@ -29,6 +29,10 @@ MAINTAINERS = {"kenneth muturi", "muturiken", "ken muturi", "ken-muturi", "ken"}
 def classify(rel):
     """rel like 'guides/sermons/x.html' -> (section_label, <a> attrs, book-style, badge)."""
     name = rel.rsplit("/", 1)[-1]
+    if rel.startswith("guides/training/"):
+        # Training sessions are reached through the curriculum hub, which is
+        # carded by hand on the home page; don't auto-card each session.
+        return (None, None, None, None)
     if rel.startswith("guides/sermons/"):
         return ("Sermon Outlines", 'class="guide-card card-green"', "",
                 '<span class="card-badge badge-preach">Preaching</span>')
