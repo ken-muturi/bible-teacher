@@ -588,5 +588,19 @@ body.training .hub-box li strong { color: var(--ink); }
   </div>
 
 </div><!-- /main -->
+<!-- @solo:start -->
+<script>
+(function(){
+  try { if (!new URLSearchParams(location.search).has('solo')) return; } catch(e){ return; }
+  document.querySelectorAll('.section-label').forEach(function(l){
+    var t = l.textContent.trim();
+    if (t === 'For the Facilitator') l.textContent = 'Working Through This Alone';
+    if (t === 'Discuss Together') l.textContent = 'Reflect in Your Journal';
+  });
+  var box = document.querySelector('.tr-facil');
+  if (box) box.innerHTML = '<div class="tr-facil-title">Your solo capstone</div><div class="tr-facil-sub">No group to run a clinic — here\'s how to do it alone.</div><div class="tr-facil-item"><span class="tr-time">Prepare</span><span>Build one full message with the whole method — study, big idea, structure, application, prayed through.</span></div><div class="tr-facil-item"><span class="tr-time">Deliver</span><span>Say it out loud for real — record yourself, or gather two or three willing people and teach them.</span></div><div class="tr-facil-item"><span class="tr-time">Review</span><span>Watch or listen back with the self-assessment rubric, and ask one trusted “coach” for a strength and a growth point.</span></div><div class="tr-facil-item"><span class="tr-time">Plan</span><span>Write your growth plan: my strength · my one growth area · my next step · who I\'ll ask to check in.</span></div><div class="tr-facil-item"><span class="tr-time">Commission</span><span>Pray the covenant over yourself, and go feed the people — in his strength, not yours (Col 1:29).</span></div>';
+})();
+</script>
+<!-- @solo:end -->
 </body>
 </html>

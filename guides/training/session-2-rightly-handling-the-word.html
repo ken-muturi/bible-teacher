@@ -621,5 +621,19 @@ body.training .hub-box li strong { color: var(--ink); }
   </div>
 
 </div><!-- /main -->
+<!-- @solo:start -->
+<script>
+(function(){
+  try { if (!new URLSearchParams(location.search).has('solo')) return; } catch(e){ return; }
+  document.querySelectorAll('.section-label').forEach(function(l){
+    var t = l.textContent.trim();
+    if (t === 'For the Facilitator') l.textContent = 'Working Through This Alone';
+    if (t === 'Discuss Together') l.textContent = 'Reflect in Your Journal';
+  });
+  var box = document.querySelector('.tr-facil');
+  if (box) box.innerHTML = '<div class="tr-facil-title">Doing this session on your own</div><div class="tr-facil-sub">No group needed — here\'s how to work it solo.</div><div class="tr-facil-item"><span class="tr-time">Pray</span><span>Begin with prayer, Bible in hand — ask God to teach you before you teach anyone.</span></div><div class="tr-facil-item"><span class="tr-time">Read</span><span>Work slowly through “The Heart of It,” reading each verse aloud. Note what strikes you in your teaching journal.</span></div><div class="tr-facil-item"><span class="tr-time">Do</span><span>Complete “Work It Out” in writing, using a real passage you\'ll teach soon — not a hypothetical one.</span></div><div class="tr-facil-item"><span class="tr-time">Reflect</span><span>Treat the questions above as journal prompts — write honest answers; you\'ll see more on paper than in your head.</span></div><div class="tr-facil-item"><span class="tr-time">Practice</span><span>Finish with “Take It Home” as this week\'s practice, and pray for whoever teaches next — including you.</span></div>';
+})();
+</script>
+<!-- @solo:end -->
 </body>
 </html>
