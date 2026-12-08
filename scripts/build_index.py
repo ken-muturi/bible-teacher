@@ -58,6 +58,9 @@ def classify(rel):
 def title_of(text, stem):
     m = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
     title = (m.group(1) if m else stem).strip()
+    # Unescape entities (e.g. &amp;) so the later H.escape() doesn't double-
+    # escape them into "&amp;amp;" on the card.
+    title = H.unescape(title)
     # Drop the "— Deep Study" / "(Simple Teaching)" style suffixes.
     title = re.split(r"\s*[—\-–]\s*(?:deep study|passage study|sermon outline|"
                      r"simple teaching|message infographics?|comparison|"
